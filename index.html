@@ -3,29 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSA30203 Individual E-Portfolio | Nabil Hifzhan</title>
+  <title>CSA30203 Futuristic E-Portfolio | Nabil Hifzhan</title>
   <style>
     :root {
-      --bg: #f6f8fc;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --indigo: #4f46e5;
-      --indigo-soft: #eef2ff;
-      --cyan: #0891b2;
-      --cyan-soft: #ecfeff;
-      --emerald: #059669;
-      --emerald-soft: #ecfdf5;
-      --amber: #d97706;
-      --amber-soft: #fffbeb;
-      --rose: #e11d48;
-      --rose-soft: #fff1f2;
-      --violet: #7c3aed;
-      --violet-soft: #f5f3ff;
-      --radius: 18px;
-      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --bg-dark: #070b19;
+      --bg-card: rgba(15, 23, 42, 0.78);
+      --bg-card-hover: rgba(23, 35, 62, 0.92);
+      --border-glow: rgba(56, 189, 248, 0.28);
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #a855f7;
+      --fuchsia: #ec4899;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --linkedin: #0a66c2;
+      --radius: 20px;
     }
 
     * {
@@ -34,1020 +28,1311 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.68;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(168, 85, 247, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(236, 72, 153, 0.12), transparent 45%),
+        var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.65;
+      overflow-x: hidden;
     }
 
-    /* Sticky GitHub Pages Top Bar */
-    .topbar {
+    /* Futuristic HUD Top Bar */
+    .hud-nav {
       position: sticky;
       top: 0;
-      z-index: 40;
-      backdrop-filter: blur(12px);
-      background: rgba(255, 255, 255, 0.9);
-      border-bottom: 1px solid var(--border);
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 11, 25, 0.82);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .topbar-inner {
-      max-width: 1160px;
+    .hud-nav-inner {
+      max-width: 1220px;
       margin: 0 auto;
       padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .brand {
+    .hud-brand {
       display: flex;
       align-items: center;
       gap: 10px;
       font-weight: 800;
       font-size: 0.96rem;
-      color: var(--text);
-      text-decoration: none;
+      letter-spacing: 0.02em;
     }
 
-    .brand-badge {
-      background: linear-gradient(135deg, #4f46e5, #06b6d4);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
+    .hud-pulse {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
     }
 
-    .nav-links {
+    .hud-actions {
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .nav-links a {
-      text-decoration: none;
-      color: var(--muted);
+    .btn-cyber {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 12px;
       font-size: 0.84rem;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 10px;
-      transition: all 0.18s ease;
-    }
-
-    .nav-links a:hover {
-      background: var(--indigo-soft);
-      color: var(--indigo);
-    }
-
-    .btn-print {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
       font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-glow);
+      background: rgba(34, 211, 238, 0.1);
+      color: var(--cyan);
+      transition: all 0.2s ease;
+    }
+
+    .btn-cyber:hover {
+      background: rgba(34, 211, 238, 0.22);
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.25);
+    }
+
+    .btn-linkedin {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0a66c2, #0284c7);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .btn-linkedin:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-ghost {
+      padding: 8px 12px;
+      border-radius: 12px;
       font-size: 0.82rem;
-      padding: 7px 13px;
-      border-radius: 10px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
       cursor: pointer;
     }
 
-    .btn-print:hover {
-      border-color: var(--indigo);
-      color: var(--indigo);
+    .btn-ghost:hover {
+      border-color: var(--violet);
+      color: #e9d5ff;
     }
 
-    /* Hero Banner */
-    .hero {
-      max-width: 1160px;
-      margin: 24px auto 0;
-      padding: 0 20px;
-    }
-
-    .hero-card {
-      background:
-        radial-gradient(circle at top right, rgba(6, 182, 212, 0.22), transparent 42%),
-        radial-gradient(circle at bottom left, rgba(124, 58, 237, 0.2), transparent 45%),
-        linear-gradient(135deg, #1e1b4b 0%, #312e81 52%, #0f766e 100%);
-      color: #ffffff;
-      border-radius: 24px;
-      padding: 34px;
-      box-shadow: var(--shadow);
-      display: grid;
-      grid-template-columns: 1.45fr 0.75fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .hero-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .pill {
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #f8fafc;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 999px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      line-height: 1.2;
-      font-weight: 850;
-      margin-bottom: 12px;
-    }
-
-    .hero p {
-      color: #e2e8f0;
-      font-size: 0.98rem;
-      max-width: 64ch;
-    }
-
-    .hero-meta {
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .meta-chip {
-      background: rgba(15, 23, 42, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 7px 12px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-    }
-
-    .profile-box {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 20px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .profile-box img {
-      width: 170px;
-      height: 170px;
-      object-fit: cover;
-      object-position: top;
-      border-radius: 16px;
-      border: 3px solid rgba(255, 255, 255, 0.85);
-      margin-bottom: 10px;
-    }
-
-    .profile-caption {
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .profile-sub {
-      font-size: 0.78rem;
-      color: #cbd5e1;
-      margin-top: 2px;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1160px;
-      margin: 24px auto 64px;
+    /* Main Wrapper */
+    .shell {
+      max-width: 1220px;
+      margin: 22px auto 64px;
       padding: 0 20px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+    /* Compact Futuristic Header Card */
+    .hero-hud {
+      border-radius: 24px;
+      padding: 24px 28px;
+      background:
+        linear-gradient(125deg, rgba(34, 211, 238, 0.14), rgba(168, 85, 247, 0.14) 55%, rgba(236, 72, 153, 0.12)),
+        rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .avatar-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 20px;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet), var(--fuchsia));
+      cursor: pointer;
+    }
+
+    .avatar-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 17px;
+      display: block;
+      background: #1e293b;
+    }
+
+    .hero-title {
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      font-weight: 850;
+      line-height: 1.25;
+      background: linear-gradient(90deg, #ffffff, #67e8f9, #d8b4fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--text-dim);
+      font-size: 0.92rem;
+      margin-top: 4px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .neon-chip {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+    }
+
+    .linkedin-box {
+      background: rgba(10, 102, 194, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 14px 16px;
+      min-width: 245px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .linkedin-box-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .linkedin-box p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    /* Interactive Section Switcher Tabs */
+    .deck-tabs {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .deck-tab {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-dim);
+      border-radius: 14px;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .deck-tab:hover {
+      border-color: var(--cyan);
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    .deck-tab.active {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(168, 85, 247, 0.22));
+      border-color: var(--cyan);
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.22);
+    }
+
+    .deck-key {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--cyan);
+    }
+
+    .deck-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    /* Slide Stage */
+    .stage-wrap {
+      position: relative;
+      border-radius: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
       padding: 28px;
-      box-shadow: var(--shadow);
+      min-height: 440px;
     }
 
-    .section-header {
+    .stage-top-bar {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .sec-tag {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+    .slide-heading-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .slide-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
       display: grid;
       place-items: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: #fff;
-      flex-shrink: 0;
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #070b19;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
     }
 
-    .tag-a { background: linear-gradient(135deg, #4f46e5, #6366f1); }
-    .tag-b { background: linear-gradient(135deg, #0891b2, #06b6d4); }
-    .tag-c { background: linear-gradient(135deg, #059669, #10b981); }
-    .tag-d { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
-    .tag-e { background: linear-gradient(135deg, #d97706, #f59e0b); }
-    .tag-f { background: linear-gradient(135deg, #2563eb, #3b82f6); }
-    .tag-g { background: linear-gradient(135deg, #e11d48, #f43f5e); }
-    .tag-h { background: linear-gradient(135deg, #0f766e, #14b8a6); }
-
-    .section-header h2 {
-      font-size: 1.28rem;
-      font-weight: 800;
-      line-height: 1.3;
+    .slide-title {
+      font-size: 1.35rem;
+      font-weight: 850;
+      color: #ffffff;
     }
 
-    .section-header p {
+    .slide-sub {
       font-size: 0.85rem;
-      color: var(--muted);
+      color: var(--text-dim);
+    }
+
+    .slide-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-slide {
+      padding: 9px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border-glow);
+      background: rgba(30, 41, 59, 0.9);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-slide:hover:not(:disabled) {
+      background: rgba(34, 211, 238, 0.2);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .btn-slide:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cyan);
+      padding: 0 6px;
+    }
+
+    .slide-panel {
+      display: none;
+      animation: slideIn 0.26s ease;
+    }
+
+    .slide-panel.active {
+      display: block;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 16px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
-      margin-top: 14px;
+      margin-top: 16px;
     }
 
-    .info-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
+    .holo-box {
+      background: rgba(30, 41, 59, 0.62);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px;
     }
 
-    .info-box h3 {
-      font-size: 0.98rem;
-      font-weight: 750;
+    .holo-box h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #67e8f9;
       margin-bottom: 8px;
     }
 
-    .info-box ul {
+    .holo-box ul {
       padding-left: 18px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
-      font-size: 0.92rem;
-      color: #1e293b;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
     }
 
-    .career-card {
-      border-radius: 16px;
+    .holo-box p {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+
+    .role-card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
       padding: 18px;
-      border: 1px solid var(--border);
-      background: #fff;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .career-card.c1 { border-top: 5px solid var(--indigo); }
-    .career-card.c2 { border-top: 5px solid var(--cyan); }
-    .career-card.c3 { border-top: 5px solid var(--violet); }
+    .role-card.top-cyan { border-top: 4px solid var(--cyan); }
+    .role-card.top-violet { border-top: 4px solid var(--violet); }
+    .role-card.top-fuchsia { border-top: 4px solid var(--fuchsia); }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      width: fit-content;
-    }
-
-    .b-indigo { background: var(--indigo-soft); color: var(--indigo); }
-    .b-cyan { background: var(--cyan-soft); color: var(--cyan); }
-    .b-emerald { background: var(--emerald-soft); color: var(--emerald); }
-    .b-amber { background: var(--amber-soft); color: var(--amber); }
-    .b-violet { background: var(--violet-soft); color: var(--violet); }
-    .b-rose { background: var(--rose-soft); color: var(--rose); }
-
-    .career-card h3 {
+    .role-card h3 {
       font-size: 1.05rem;
       font-weight: 800;
+      color: #ffffff;
     }
 
-    .career-card p, .career-card li {
-      font-size: 0.88rem;
-      color: #334155;
-    }
-
-    .career-card ul {
+    .role-card ul {
       padding-left: 16px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.15);
+      color: #67e8f9;
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      width: fit-content;
+    }
+
+    .pill-badge.purple {
+      background: rgba(168, 85, 247, 0.18);
+      color: #e9d5ff;
+      border-color: rgba(168, 85, 247, 0.35);
+    }
+
+    .pill-badge.pink {
+      background: rgba(236, 72, 153, 0.18);
+      color: #fbcfe8;
+      border-color: rgba(236, 72, 153, 0.35);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
       font-size: 0.88rem;
     }
 
     th, td {
-      border: 1px solid var(--border);
       padding: 11px 12px;
+      border: 1px solid var(--border-subtle);
       text-align: left;
       vertical-align: top;
     }
 
     th {
-      background: #1e293b;
-      color: #ffffff;
-      font-weight: 700;
+      background: rgba(30, 41, 59, 0.95);
+      color: #67e8f9;
+      font-weight: 800;
     }
 
-    tr:nth-child(even) td {
-      background: #f8fafc;
+    td {
+      background: rgba(15, 23, 42, 0.55);
+      color: #e2e8f0;
     }
 
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    /* Inline Evidence Cards */
-    .evidence-strip {
+    /* Evidence Carousel & Cards */
+    .evidence-block {
       margin-top: 18px;
-      background: linear-gradient(135deg, #f8fafc, #eef2ff);
-      border: 1px solid #c7d2fe;
-      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 18px;
       padding: 16px;
     }
 
-    .evidence-strip-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #312e81;
+    .evidence-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .evidence-grid {
+    .evidence-block-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #67e8f9;
+    }
+
+    .ev-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
       gap: 14px;
     }
 
     .ev-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.82);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ev-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--cyan);
     }
 
     .ev-card img {
       width: 100%;
-      height: 175px;
+      height: 165px;
       object-fit: cover;
       object-position: top;
-      border-bottom: 1px solid var(--border);
       cursor: pointer;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #0f172a;
     }
 
-    .ev-body {
+    .ev-card-body {
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
 
-    .ev-title {
+    .ev-card-title {
       font-size: 0.9rem;
-      font-weight: 750;
-      color: var(--text);
+      font-weight: 800;
+      color: #ffffff;
     }
 
-    .ev-desc {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .ev-card-desc {
+      font-size: 0.8rem;
+      color: var(--text-dim);
     }
 
-    .note-banner {
-      background: var(--amber-soft);
-      border: 1px solid #fcd34d;
-      color: #78350f;
+    .honest-note {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
       border-radius: 14px;
-      padding: 14px 16px;
-      font-size: 0.9rem;
-      margin-top: 12px;
+      padding: 12px 16px;
+      font-size: 0.86rem;
     }
 
-    /* Lightbox */
-    dialog {
-      margin: auto;
-      border: none;
-      border-radius: 18px;
-      padding: 16px;
-      max-width: 92vw;
-      max-height: 90vh;
-      background: #0f172a;
-      color: #fff;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    dialog::backdrop {
-      background: rgba(15, 23, 42, 0.72);
-    }
-
-    dialog img {
-      max-width: 100%;
-      max-height: 75vh;
-      border-radius: 12px;
-      display: block;
-      margin: 0 auto 10px;
-    }
-
-    .dialog-bar {
+    /* Bottom Quick Slide Bar */
+    .stage-footer-nav {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .dialog-close {
-      background: #ffffff;
-      color: #0f172a;
+    .dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
       border: none;
-      border-radius: 10px;
-      padding: 7px 14px;
-      font-weight: 700;
+      background: rgba(148, 163, 184, 0.35);
       cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    @media (max-width: 860px) {
-      .hero-card, .grid-2, .grid-3 {
+    .dot-btn.active {
+      width: 26px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+    }
+
+    /* Modal for LinkedIn Link Config & Lightbox */
+    dialog {
+      margin: auto;
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 20px;
+      max-width: 92vw;
+      width: 520px;
+      max-height: 90vh;
+      background: #0f172a;
+      color: #f8fafc;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.7);
+    }
+
+    dialog.lightbox-dialog {
+      width: auto;
+      max-width: 92vw;
+    }
+
+    dialog::backdrop {
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    dialog img.preview-full {
+      max-width: 100%;
+      max-height: 74vh;
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto 12px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #67e8f9;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 0.9rem;
+      margin: 10px 0 14px;
+    }
+
+    .modal-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @media (max-width: 980px) {
+      .deck-tabs {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .hero-hud {
         grid-template-columns: 1fr;
       }
-      .section-card {
-        padding: 20px;
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .deck-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stage-wrap {
+        padding: 18px;
       }
     }
 
     @media print {
-      .topbar, .btn-print {
+      .hud-nav, .deck-tabs, .slide-controls, .stage-footer-nav, .btn-ghost {
         display: none !important;
       }
-      body {
-        background: #fff;
+      .slide-panel {
+        display: block !important;
+        margin-bottom: 24px;
       }
-      .section-card, .hero-card {
-        box-shadow: none;
-        break-inside: avoid;
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .stage-wrap, .hero-hud, .holo-box, .role-card, .ev-card, td, th {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
       }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-badge">CSA30203</span>
-        <span>Nabil Hifzhan — E-Portfolio</span>
-      </a>
-      <nav class="nav-links" aria-label="E-Portfolio Sections">
-        <a href="#sec-a">a) Profile</a>
-        <a href="#sec-b">b) Exploration</a>
-        <a href="#sec-c">c) Selected Role</a>
-        <a href="#sec-d">d) Future</a>
-        <a href="#sec-e">e) Skills &amp; Gaps</a>
-        <a href="#sec-f">f) Dev Plan</a>
-        <a href="#sec-g">g) Reflection</a>
-        <a href="#sec-h">h) Evidence</a>
-      </nav>
-      <button class="btn-print" type="button" onclick="window.print()">Print / Save PDF</button>
+  <header class="hud-nav">
+    <div class="hud-nav-inner">
+      <div class="hud-brand">
+        <span class="hud-pulse"></span>
+        <span>CSA30203 // NABIL HIFZHAN</span>
+      </div>
+      <div class="hud-actions">
+        <a id="nav-linkedin-link" class="btn-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <span>LinkedIn Profile</span>
+          <span>&#8599;</span>
+        </a>
+        <button class="btn-ghost" type="button" onclick="openLinkedInModal()">Set LinkedIn URL</button>
+        <button class="btn-cyber" type="button" onclick="window.print()">Export PDF</button>
+      </div>
     </div>
   </header>
 
-  <section class="hero" id="top">
-    <div class="hero-card">
+  <div class="shell">
+    <!-- Compact Futuristic Header -->
+    <section class="hero-hud">
+      <div class="avatar-ring" title="Click to preview portrait" onclick="openLightbox('assets/profile.jpg', 'Nabil Hifzhan — 3rd-Year CS (Software Development) Student at UniSZA')">
+        <img src="assets/profile.jpg" alt="Nabil Hifzhan" />
+      </div>
+
       <div>
-        <div class="hero-pills">
-          <span class="pill">3rd-Year Computer Science Student</span>
-          <span class="pill">Software Development</span>
-          <span class="pill">UniSZA</span>
-          <span class="pill">Special Topics in Computer Network Security</span>
+        <div class="hero-title">Nabil Hifzhan — Secure Software &amp; Network Security E-Portfolio</div>
+        <div class="hero-sub">
+          3rd-Year Bachelor of Computer Science (Software Development) Student • Universiti Sultan Zainal Abidin (UniSZA)
         </div>
-        <h1>Building Reliable Software with Network &amp; Application Security in Mind</h1>
-        <p>
-          An individual e-portfolio by <strong>Muhammad Nabil Hifzhan Bin Muhamat Hilmi</strong> exploring security-related
-          computing careers, connecting network security to software engineering, evaluating real strengths and honest
-          skill gaps, and mapping out a practical growth plan.
-        </p>
-        <div class="hero-meta">
-          <div class="meta-chip"><strong>Program:</strong> B.Sc. Computer Science (Software Development)</div>
-          <div class="meta-chip"><strong>Focus Role:</strong> Secure Software Developer</div>
-          <div class="meta-chip"><strong>Evidence Included:</strong> 7 Real Artifacts (No Fake Slots)</div>
+        <div class="hero-tags">
+          <span class="neon-chip">Focus: Secure Software Developer</span>
+          <span class="neon-chip">Left/Right Slide Deck + Clickable Tabs</span>
+          <span class="neon-chip">7 Real Evidence Screenshots</span>
         </div>
       </div>
 
-      <div class="profile-box">
-        <img src="assets/profile.jpg" alt="Nabil Hifzhan portrait" onclick="openLightbox(this.src, 'Nabil Hifzhan — 3rd-Year Computer Science (Software Development) Student at UniSZA')" />
-        <div class="profile-caption">Nabil Hifzhan</div>
-        <div class="profile-sub">3rd-Year CS (Software Development) • UniSZA</div>
+      <div class="linkedin-box">
+        <div class="linkedin-box-title">LinkedIn Connect</div>
+        <p id="linkedin-status-text">Direct link to LinkedIn profile, headline &amp; background.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a id="card-linkedin-link" class="btn-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+            Open LinkedIn &#8599;
+          </a>
+          <button class="btn-ghost" type="button" onclick="goToSlide(0)">Profile Slide</button>
+        </div>
       </div>
+    </section>
+
+    <!-- Clickable Section Selector Tabs -->
+    <nav class="deck-tabs" aria-label="Slide Sections">
+      <button class="deck-tab active" type="button" onclick="goToSlide(0)"><span class="deck-key">a</span><span class="deck-label">Background</span></button>
+      <button class="deck-tab" type="button" onclick="goToSlide(1)"><span class="deck-key">b</span><span class="deck-label">Exploration</span></button>
+      <button class="deck-tab" type="button" onclick="goToSlide(2)"><span class="deck-key">c</span><span class="deck-label">Selected Role</span></button>
+      <button class="deck-tab" type="button" onclick="goToSlide(3)"><span class="deck-key">d</span><span class="deck-label">Future Trends</span></button>
+      <button class="deck-tab" type="button" onclick="goToSlide(4)"><span class="deck-key">e</span><span class="deck-label">Skills &amp; Gaps</span></button>
+      <button class="deck-tab" type="button" onclick="goToSlide(5)"><span class="deck-key">f</span><span class="deck-label">Dev Plan</span></button>
+      <button class="deck-tab" type="button" onclick="goToSlide(6)"><span class="deck-key">g</span><span class="deck-label">Reflection</span></button>
+      <button class="deck-tab" type="button" onclick="goToSlide(7)"><span class="deck-key">h</span><span class="deck-label">Evidence</span></button>
+    </nav>
+
+    <!-- Interactive Left/Right Slide Stage -->
+    <main class="stage-wrap">
+      <div class="stage-top-bar">
+        <div class="slide-heading-group">
+          <div class="slide-badge" id="slide-letter">a</div>
+          <div>
+            <h1 class="slide-title" id="slide-heading">Academic Background, Interests &amp; Career Direction</h1>
+            <div class="slide-sub" id="slide-subtitle">Use Left/Right buttons, arrow keys, or click any section tab above</div>
+          </div>
+        </div>
+
+        <div class="slide-controls">
+          <button class="btn-slide" id="btn-prev" type="button" onclick="prevSlide()">&#8592; Prev</button>
+          <span class="slide-counter" id="slide-count">1 / 8</span>
+          <button class="btn-slide" id="btn-next" type="button" onclick="nextSlide()">Next &#8594;</button>
+        </div>
+      </div>
+
+      <!-- SLIDE A -->
+      <section class="slide-panel active" data-index="0" data-letter="a" data-title="Academic Background, Interests & Career Direction" data-sub="3rd-year Computer Science (Software Development) student at UniSZA">
+        <div class="holo-box">
+          <h3>Who I Am</h3>
+          <p>
+            I am <strong>Muhammad Nabil Hifzhan Bin Muhamat Hilmi</strong>, a third-year Bachelor of Computer Science
+            (Software Development) student at <strong>Universiti Sultan Zainal Abidin (UniSZA)</strong>. I enjoy building
+            practical web and mobile applications—such as campus tools like <strong>UniFind</strong>, my Final Year Project
+            system, and PHP/MySQL projects—while also exploring software testing and system monitoring.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="holo-box">
+            <h3>Academic Standing &amp; Interests</h3>
+            <ul>
+              <li><strong>Program:</strong> 3rd-year B.Sc. Computer Science (Software Development) at UniSZA (after Malacca Matriculation College).</li>
+              <li><strong>Technical Interests:</strong> Flutter &amp; Firebase apps, PHP/MySQL web systems, software quality/testing, and VM/Grafana/Prometheus monitoring.</li>
+              <li><strong>What Drives Me:</strong> Turning ideas into working systems and understanding how data moves safely across networks and backends.</li>
+            </ul>
+          </div>
+          <div class="holo-box">
+            <h3>Strengths &amp; Career Direction</h3>
+            <ul>
+              <li><strong>Technical Strengths:</strong> UI &amp; CRUD development, database/cloud data handling, Git/GitHub basics, and multi-VM metrics observation.</li>
+              <li><strong>Personal Strengths:</strong> Step-by-step debugging, system/flow diagrams, clear documentation, and teamwork.</li>
+              <li><strong>Initial Direction:</strong> Aiming toward a <strong>Secure Software Developer</strong> path where functional software is built with strong security habits.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="evidence-block">
+          <div class="evidence-block-header">
+            <span class="evidence-block-title">Evidence Attached for Section (a)</span>
+            <a id="slide-a-linkedin" class="btn-linkedin" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">View LinkedIn Profile &#8599;</a>
+          </div>
+          <div class="ev-grid">
+            <div class="ev-card">
+              <img src="assets/profile.jpg" alt="Nabil Hifzhan formal portrait" onclick="openLightbox(this.src, this.alt)" />
+              <div class="ev-card-body">
+                <div class="ev-card-title">Student Portrait</div>
+                <div class="ev-card-desc">Formal profile photo of Nabil Hifzhan.</div>
+              </div>
+            </div>
+            <div class="ev-card">
+              <img src="assets/linkedin-profile.png" alt="LinkedIn profile header showing UniSZA Computer Science student and stack" onclick="openLightbox(this.src, this.alt)" />
+              <div class="ev-card-body">
+                <div class="ev-card-title">LinkedIn Profile &amp; Headline</div>
+                <div class="ev-card-desc">Shows UniSZA CS background and Flutter, Firebase, PHP &amp; MySQL focus.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE B -->
+      <section class="slide-panel" data-index="1" data-letter="b" data-title="Career Exploration" data-sub="Three security-related computing pathways compared">
+        <div class="grid-3">
+          <div class="role-card top-cyan">
+            <span class="pill-badge">Pathway 1 • Primary Fit</span>
+            <h3>Secure Software Developer</h3>
+            <ul>
+              <li><strong>Role:</strong> Write secure application code, validate inputs, protect auth/sessions &amp; APIs, and patch flaws early.</li>
+              <li><strong>Tech Skills:</strong> OWASP Top 10, input sanitization, parameterized queries, auth/tokens, HTTPS/TLS, and security testing.</li>
+              <li><strong>Soft Skills:</strong> Detail-oriented debugging, teamwork with QA/DevOps, and clear code notes.</li>
+              <li><strong>Certs:</strong> Secure coding courses, OWASP/appsec modules, or foundational security credentials.</li>
+              <li><strong>Industries:</strong> FinTech, e-commerce, SaaS, healthcare, and campus/enterprise systems.</li>
+              <li><strong>Progression:</strong> Junior Developer &rarr; Secure Software Developer &rarr; Senior / AppSec Engineer.</li>
+            </ul>
+          </div>
+
+          <div class="role-card top-violet">
+            <span class="pill-badge purple">Pathway 2</span>
+            <h3>Application Security Engineer</h3>
+            <ul>
+              <li><strong>Role:</strong> Review app security, assess APIs/dependencies/auth flows, and guide teams on fixes.</li>
+              <li><strong>Tech Skills:</strong> Threat modeling, auth &amp; session security, API/mobile risks, SAST/DAST basics, network boundaries.</li>
+              <li><strong>Soft Skills:</strong> Analytical thinking, constructive developer communication, and clear reporting.</li>
+              <li><strong>Certs:</strong> Foundational security &amp; application security certifications or hands-on web labs.</li>
+              <li><strong>Industries:</strong> Banking, cybersecurity firms, cloud software companies, and large enterprises.</li>
+              <li><strong>Progression:</strong> Associate Security Analyst &rarr; AppSec Engineer &rarr; Lead Security Engineer.</li>
+            </ul>
+          </div>
+
+          <div class="role-card top-fuchsia">
+            <span class="pill-badge pink">Pathway 3</span>
+            <h3>Cloud Security Engineer</h3>
+            <ul>
+              <li><strong>Role:</strong> Harden cloud VMs, network rules/firewalls, IAM roles, and monitoring/alerting pipelines.</li>
+              <li><strong>Tech Skills:</strong> Linux hardening, firewall/security groups, network segmentation, least privilege, Prometheus &amp; Grafana.</li>
+              <li><strong>Soft Skills:</strong> Calm incident troubleshooting, systems perspective, and structured changes.</li>
+              <li><strong>Certs:</strong> Cloud fundamentals/security credentials and Linux/networking basics.</li>
+              <li><strong>Industries:</strong> Cloud providers, data centres, MSPs, and digital enterprises.</li>
+              <li><strong>Progression:</strong> Cloud/Infra Support &rarr; Cloud Security Engineer &rarr; Cloud Security Architect.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="evidence-block">
+          <div class="evidence-block-header">
+            <span class="evidence-block-title">Evidence Attached for Section (b)</span>
+          </div>
+          <div class="ev-grid">
+            <div class="ev-card">
+              <img src="assets/linkedin-jobs.png" alt="LinkedIn job listings showing Software Quality Engineer and developer openings" onclick="openLightbox(this.src, this.alt)" />
+              <div class="ev-card-body">
+                <div class="ev-card-title">LinkedIn Role Exploration</div>
+                <div class="ev-card-desc">Real software &amp; quality engineering job listings in Malaysia.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE C -->
+      <section class="slide-panel" data-index="2" data-letter="c" data-title="My Selected Career & Relevance to Network Security" data-sub="Why Secure Software Developer fits me and how network security protects apps">
+        <div class="holo-box">
+          <h3>Why Secure Software Developer Is My Choice</h3>
+          <p>
+            Choosing <strong>Secure Software Developer</strong> lets me stay close to building software while learning how
+            to stop common attacks and data leaks at the source. With my background in web/mobile app development and
+            hands-on VM monitoring, I can connect code behavior to real network and server conditions.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <div class="holo-box">
+            <h3>Fit with Interests &amp; CS Studies</h3>
+            <ul>
+              <li>Combines software creation with practical defense instead of treating security as an afterthought.</li>
+              <li>Connects directly to coursework in software development, databases, testing, and cloud/VM monitoring.</li>
+              <li>Helps prevent broken authentication, exposed endpoints, and mishandled user data early.</li>
+            </ul>
+          </div>
+          <div class="holo-box">
+            <h3>Link to Computer Network Security</h3>
+            <ul>
+              <li><strong>Transit &amp; APIs:</strong> Apps send credentials and data across networks—TLS/HTTPS and API auth prevent eavesdropping and unauthorized calls.</li>
+              <li><strong>Sessions &amp; Access:</strong> Login and session flows cross network boundaries and require strict validation and access checks.</li>
+              <li><strong>Endpoints &amp; Hosts:</strong> Open ports, unmonitored services, or weak server configs put backing systems at risk.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="evidence-block">
+          <div class="evidence-block-header">
+            <span class="evidence-block-title">Evidence Attached for Section (c)</span>
+          </div>
+          <div class="ev-grid">
+            <div class="ev-card">
+              <img src="assets/unifind-login.jpg" alt="UniFind login and registration screen" onclick="openLightbox(this.src, this.alt)" />
+              <div class="ev-card-body">
+                <div class="ev-card-title">UniFind Login Flow</div>
+                <div class="ev-card-desc">Credential input &amp; account registration screen.</div>
+              </div>
+            </div>
+            <div class="ev-card">
+              <img src="assets/unifind-feed.jpg" alt="UniFind latest campus lost and found reports" onclick="openLightbox(this.src, this.alt)" />
+              <div class="ev-card-body">
+                <div class="ev-card-title">UniFind Reports Feed</div>
+                <div class="ev-card-desc">Campus item reports &amp; status updates.</div>
+              </div>
+            </div>
+            <div class="ev-card">
+              <img src="assets/prometheus-targets.jpg" alt="Prometheus targets showing production and staging VMs on port 9100" onclick="openLightbox(this.src, this.alt)" />
+              <div class="ev-card-body">
+                <div class="ev-card-title">Prometheus Targets</div>
+                <div class="ev-card-desc">Monitored VM endpoints (10.0.2.x:9100/metrics).</div>
+              </div>
+            </div>
+            <div class="ev-card">
+              <img src="assets/grafana-dashboard.jpg" alt="Grafana multi-VM CPU, memory, and disk dashboard" onclick="openLightbox(this.src, this.alt)" />
+              <div class="ev-card-body">
+                <div class="ev-card-title">Grafana Multi-VM Metrics</div>
+                <div class="ev-card-desc">Live CPU, memory, and disk graphs across VMs.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE D -->
+      <section class="slide-panel" data-index="3" data-letter="d" data-title="Future Prospects & Emerging Developments" data-sub="Key shifts changing software & network security and required skills">
+        <div class="grid-2">
+          <div class="holo-box">
+            <h3>1. AI-Assisted Coding vs. Automated Attacks</h3>
+            <p style="margin-bottom:8px;">
+              <strong>Impact:</strong> AI coding assistants speed up development, while automated scanners and scripts probe
+              login endpoints, APIs, and misconfigurations faster than manual checks alone.
+            </p>
+            <p>
+              <strong>Needed Skills:</strong> Reviewing generated code for auth/injection/access flaws, validating inputs,
+              and testing edge cases thoroughly.
+            </p>
+          </div>
+
+          <div class="holo-box">
+            <h3>2. Cloud-Native Apps &amp; Zero Trust / API Security</h3>
+            <p style="margin-bottom:8px;">
+              <strong>Impact:</strong> Distributed web, mobile, and cloud services cannot rely on implicit network trust—every
+              API call, identity, and service connection must be verified.
+            </p>
+            <p>
+              <strong>Needed Skills:</strong> Strong API authentication &amp; authorization, least-privilege access, safe
+              secrets/config handling, and monitoring anomalies.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE E -->
+      <section class="slide-panel" data-index="4" data-letter="e" data-title="Transferable Skills & Competency Gaps" data-sub="Honest self-assessment against Secure Software Developer needs">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Requirement</th>
+                <th>Current Level</th>
+                <th>Evidence Status</th>
+                <th>Gap</th>
+                <th>Action Needed</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>App &amp; Mobile Development</strong></td>
+                <td>Intermediate (web/mobile UI, auth flow &amp; CRUD)</td>
+                <td>Have evidence (UniFind &amp; LinkedIn)</td>
+                <td>Moderate</td>
+                <td>Strengthen input validation, abuse prevention &amp; access checks</td>
+              </tr>
+              <tr>
+                <td><strong>VM &amp; Metrics Monitoring</strong></td>
+                <td>Basic–Intermediate (Prometheus &amp; Grafana setup)</td>
+                <td>Have evidence (Prometheus &amp; Grafana)</td>
+                <td>Moderate</td>
+                <td>Tie monitoring to port/firewall hardening &amp; security alerts</td>
+              </tr>
+              <tr>
+                <td><strong>Secure Coding (OWASP)</strong></td>
+                <td>Basic (coursework familiarity)</td>
+                <td>No screenshot evidence yet</td>
+                <td>Significant</td>
+                <td>Practice fixing common web/API vulnerabilities in code</td>
+              </tr>
+              <tr>
+                <td><strong>Security Testing &amp; Threat Modeling</strong></td>
+                <td>Basic (general QA/testing mindset)</td>
+                <td>No screenshot evidence yet</td>
+                <td>Significant</td>
+                <td>Build auth/API abuse test cases &amp; basic threat models</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE F -->
+      <section class="slide-panel" data-index="5" data-letter="f" data-title="Personal Career Development Plan" data-sub="Practical milestones toward internship and early-career readiness">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Goal</th>
+                <th>Action Step</th>
+                <th>Target Evidence</th>
+                <th>Timeline</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Secure Coding Basics</strong></td>
+                <td>Learn OWASP Top 10 &amp; secure auth/API habits and apply to a project</td>
+                <td>Code/commit notes showing security improvements</td>
+                <td>1–2 months</td>
+              </tr>
+              <tr>
+                <td><strong>Security Testing Habit</strong></td>
+                <td>Test invalid inputs, unauthorized access &amp; error responses</td>
+                <td>Test cases &amp; issue/fix screenshot</td>
+                <td>2–3 months</td>
+              </tr>
+              <tr>
+                <td><strong>Host &amp; Network Hardening</strong></td>
+                <td>Practice Linux/VM firewall &amp; service restriction alongside metrics</td>
+                <td>Config &amp; monitoring screenshots</td>
+                <td>3–4 months</td>
+              </tr>
+              <tr>
+                <td><strong>Career &amp; Internship Prep</strong></td>
+                <td>Keep LinkedIn, GitHub &amp; portfolio clear and accurate</td>
+                <td>Updated portfolio &amp; project walkthroughs</td>
+                <td>Next semester</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE G -->
+      <section class="slide-panel" data-index="6" data-letter="g" data-title="Personal Reflection" data-sub="Key takeaways, honest gaps, and immediate next step">
+        <div class="grid-2">
+          <div class="holo-box">
+            <h3>What Changed in My Perspective</h3>
+            <p>
+              I now see network security and software development as two sides of the same system. A feature only works
+              well long-term if its network communication, login/access rules, and underlying hosts are protected against
+              misuse.
+            </p>
+          </div>
+          <div class="holo-box">
+            <h3>Biggest Gap &amp; First Step</h3>
+            <p>
+              My main gap is <strong>hands-on secure coding and security testing</strong>. My immediate first step is to
+              audit one login/API flow in a project for validation and access edge cases and document the fixes.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE H -->
+      <section class="slide-panel" data-index="7" data-letter="h" data-title="Supporting Evidence Gallery" data-sub="Only real screenshots currently available (click any image to zoom)">
+        <div class="honest-note">
+          <strong>Honest Evidence Note:</strong> Only the 7 screenshots I actually have are displayed below. Future/planned
+          items do not use fake or placeholder images.
+        </div>
+
+        <div class="ev-grid" style="margin-top:16px;">
+          <div class="ev-card">
+            <img src="assets/profile.jpg" alt="Nabil Hifzhan portrait" onclick="openLightbox(this.src, this.alt)" />
+            <div class="ev-card-body">
+              <div class="ev-card-title">Student Portrait</div>
+              <div class="ev-card-desc">Section (a) • Formal portrait</div>
+            </div>
+          </div>
+
+          <div class="ev-card">
+            <img src="assets/linkedin-profile.png" alt="LinkedIn profile header for Nabil Hifzhan" onclick="openLightbox(this.src, this.alt)" />
+            <div class="ev-card-body">
+              <div class="ev-card-title">LinkedIn Profile</div>
+              <div class="ev-card-desc">Section (a), (e) • UniSZA &amp; tech stack</div>
+            </div>
+          </div>
+
+          <div class="ev-card">
+            <img src="assets/linkedin-jobs.png" alt="LinkedIn job search listings in Malaysia" onclick="openLightbox(this.src, this.alt)" />
+            <div class="ev-card-body">
+              <div class="ev-card-title">LinkedIn Job Search</div>
+              <div class="ev-card-desc">Section (b) • Role &amp; market exploration</div>
+            </div>
+          </div>
+
+          <div class="ev-card">
+            <img src="assets/unifind-login.jpg" alt="UniFind login and register screen" onclick="openLightbox(this.src, this.alt)" />
+            <div class="ev-card-body">
+              <div class="ev-card-title">UniFind Login UI</div>
+              <div class="ev-card-desc">Section (c), (e) • Auth &amp; sign-up screen</div>
+            </div>
+          </div>
+
+          <div class="ev-card">
+            <img src="assets/unifind-feed.jpg" alt="UniFind latest reports screen" onclick="openLightbox(this.src, this.alt)" />
+            <div class="ev-card-body">
+              <div class="ev-card-title">UniFind Feed UI</div>
+              <div class="ev-card-desc">Section (c), (e) • Campus item reports</div>
+            </div>
+          </div>
+
+          <div class="ev-card">
+            <img src="assets/prometheus-targets.jpg" alt="Prometheus targets on port 9100" onclick="openLightbox(this.src, this.alt)" />
+            <div class="ev-card-body">
+              <div class="ev-card-title">Prometheus Targets</div>
+              <div class="ev-card-desc">Section (c), (e) • VM metric endpoints</div>
+            </div>
+          </div>
+
+          <div class="ev-card">
+            <img src="assets/grafana-dashboard.jpg" alt="Grafana multi-VM monitoring dashboard" onclick="openLightbox(this.src, this.alt)" />
+            <div class="ev-card-body">
+              <div class="ev-card-title">Grafana Dashboard</div>
+              <div class="ev-card-desc">Section (c), (e) • CPU, RAM &amp; disk telemetry</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Slide Controls & Dots -->
+      <div class="stage-footer-nav">
+        <button class="btn-slide" id="btn-prev-bottom" type="button" onclick="prevSlide()">&#8592; Previous Slide</button>
+        <div class="dots" id="slide-dots" aria-label="Slide indicators"></div>
+        <button class="btn-slide" id="btn-next-bottom" type="button" onclick="nextSlide()">Next Slide &#8594;</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <dialog id="lightbox-modal" class="lightbox-dialog">
+    <img id="lightbox-img" class="preview-full" src="" alt="" />
+    <div class="modal-row" style="justify-content:space-between; align-items:center;">
+      <span id="lightbox-caption" style="font-size:0.86rem; color:#cbd5e1;"></span>
+      <button class="btn-slide" type="button" onclick="document.getElementById('lightbox-modal').close()">Close</button>
     </div>
-  </section>
+  </dialog>
 
-  <main class="container">
-    <!-- SECTION A -->
-    <section class="section-card" id="sec-a">
-      <div class="section-header">
-        <div class="sec-tag tag-a">a</div>
-        <div>
-          <h2>My Academic Background, Interests and Career Direction</h2>
-          <p>Introduction, current study standing, technical &amp; personal strengths, and early career direction</p>
-        </div>
-      </div>
-
-      <p>
-        Hi, I am <strong>Nabil Hifzhan</strong>, a third-year Bachelor of Computer Science (Software Development) student at
-        <strong>Universiti Sultan Zainal Abidin (UniSZA)</strong>. Over the past few semesters, I have enjoyed turning ideas
-        into working web and mobile applications—such as campus tools like <strong>UniFind</strong>, a Final Year Project
-        focused on student academic risk scoring and intervention dashboards, and PHP/MySQL web systems—while also
-        exploring system monitoring and software testing.
-      </p>
-
-      <div class="grid-2">
-        <div class="info-box">
-          <h3>Academic Background &amp; Computing Interests</h3>
-          <ul>
-            <li><strong>Current Standing:</strong> 3rd-year Computer Science student majoring in Software Development at UniSZA (following pre-university studies at Malacca Matriculation College).</li>
-            <li><strong>Core Interests:</strong> Full-stack web &amp; mobile app development (Flutter, Firebase, PHP/MySQL), software quality &amp; testing, and practical Linux/cloud VM observability.</li>
-            <li><strong>Work That Interests Me:</strong> Building clean, user-friendly features and tracing how data flows safely between clients, APIs, databases, and servers.</li>
-          </ul>
-        </div>
-        <div class="info-box">
-          <h3>Existing Skills &amp; Initial Career Direction</h3>
-          <ul>
-            <li><strong>Technical Skills:</strong> Web and mobile UI/CRUD development, relational &amp; cloud-backed data handling, basic Git/GitHub workflow, and hands-on VM/Grafana/Prometheus monitoring.</li>
-            <li><strong>Personal Skills:</strong> Calm troubleshooting when bugs appear, structured diagramming and documentation, teamwork, and clear presentation of technical work.</li>
-            <li><strong>Career Direction:</strong> Growing toward a <strong>Secure Software Developer</strong> role where I can write functional software while protecting user accounts, APIs, and network traffic.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="evidence-strip">
-        <div class="evidence-strip-title">Evidence Attached for Section (a)</div>
-        <div class="evidence-grid">
-          <div class="ev-card">
-            <img src="assets/profile.jpg" alt="Student portrait" onclick="openLightbox(this.src, this.alt)" />
-            <div class="ev-body">
-              <span class="badge b-indigo">Identity &amp; Profile</span>
-              <div class="ev-title">Formal Student Portrait</div>
-              <div class="ev-desc">Used for student profile and professional portfolio presentation.</div>
-            </div>
-          </div>
-          <div class="ev-card">
-            <img src="assets/linkedin-profile.png" alt="LinkedIn profile header showing UniSZA Computer Science student and skills" onclick="openLightbox(this.src, this.alt)" />
-            <div class="ev-body">
-              <span class="badge b-cyan">LinkedIn Profile</span>
-              <div class="ev-title">UniSZA CS &amp; Development Headline</div>
-              <div class="ev-desc">Shows current UniSZA Computer Science background and Flutter, Firebase, PHP &amp; MySQL focus.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION B -->
-    <section class="section-card" id="sec-b">
-      <div class="section-header">
-        <div class="sec-tag tag-b">b</div>
-        <div>
-          <h2>Career Exploration</h2>
-          <p>Three security-related computing pathways: roles, skills, certifications, industries, and progression</p>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="career-card c1">
-          <span class="badge b-indigo">Pathway 1 • Primary Fit</span>
-          <h3>Secure Software Developer</h3>
-          <ul>
-            <li><strong>Responsibilities:</strong> Build features using secure coding practices, validate inputs, implement authentication/authorization, protect APIs, and fix vulnerabilities early in sprints.</li>
-            <li><strong>Technical Skills:</strong> Secure coding (OWASP Top 10), session/token handling, input sanitization, parameterized queries, TLS/HTTPS usage, and unit/security testing.</li>
-            <li><strong>Personal Skills:</strong> Attention to detail, proactive bug fixing, collaboration with QA/DevOps, and clear code documentation.</li>
-            <li><strong>Certifications:</strong> Security-focused secure coding courses, OWASP/application security training, or foundational cloud/security badges.</li>
-            <li><strong>Industries:</strong> FinTech, e-commerce, enterprise SaaS, healthcare systems, and government/university platforms.</li>
-            <li><strong>Progression:</strong> Junior Software Developer &rarr; Secure Software Developer &rarr; Senior / Application Security Engineer or Tech Lead.</li>
-          </ul>
-        </div>
-
-        <div class="career-card c2">
-          <span class="badge b-cyan">Pathway 2</span>
-          <h3>Application Security Engineer</h3>
-          <ul>
-            <li><strong>Responsibilities:</strong> Review application architecture, run code/dependency/API security checks, guide developers on remediation, and help harden web and mobile releases.</li>
-            <li><strong>Technical Skills:</strong> Threat modeling, authentication/session flaws, API &amp; mobile security, SAST/DAST concepts, and network boundary awareness.</li>
-            <li><strong>Personal Skills:</strong> Analytical thinking, diplomatic communication with developers, and structured reporting.</li>
-            <li><strong>Certifications:</strong> Foundational cybersecurity/application security certifications and hands-on web security labs.</li>
-            <li><strong>Industries:</strong> Banking/fintech, cybersecurity consultancies, cloud software vendors, and large enterprises.</li>
-            <li><strong>Progression:</strong> Associate Security Analyst &rarr; Application Security Engineer &rarr; Lead AppSec Architect.</li>
-          </ul>
-        </div>
-
-        <div class="career-card c3">
-          <span class="badge b-violet">Pathway 3</span>
-          <h3>Cloud Security Engineer</h3>
-          <ul>
-            <li><strong>Responsibilities:</strong> Secure virtual machines, cloud networks, IAM permissions, monitoring pipelines, and exposed service ports across staging and production environments.</li>
-            <li><strong>Technical Skills:</strong> Linux server hardening, firewall/security groups, VPC/subneting, IAM least privilege, and telemetry/alerting (such as Prometheus &amp; Grafana).</li>
-            <li><strong>Personal Skills:</strong> Calm incident investigation, systems thinking, and disciplined change management.</li>
-            <li><strong>Certifications:</strong> Cloud practitioner/associate cloud security credentials and Linux/networking fundamentals.</li>
-            <li><strong>Industries:</strong> Cloud service providers, data centres, managed service providers (MSPs), and digital enterprises.</li>
-            <li><strong>Progression:</strong> Systems / Cloud Support &rarr; Cloud Security Engineer &rarr; Cloud Security Architect.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="evidence-strip">
-        <div class="evidence-strip-title">Evidence Attached for Section (b)</div>
-        <div class="evidence-grid">
-          <div class="ev-card">
-            <img src="assets/linkedin-jobs.png" alt="LinkedIn job search results showing Software Quality Engineer and developer openings" onclick="openLightbox(this.src, this.alt)" />
-            <div class="ev-body">
-              <span class="badge b-cyan">Job Market Evidence</span>
-              <div class="ev-title">LinkedIn Software &amp; Quality Role Listings</div>
-              <div class="ev-desc">Real job listings in Malaysia showing how software engineering and quality/reliability roles overlap.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION C -->
-    <section class="section-card" id="sec-c">
-      <div class="section-header">
-        <div class="sec-tag tag-c">c</div>
-        <div>
-          <h2>My Selected Career and Its Relevance to Network Security</h2>
-          <p>Why Secure Software Developer fits my background and how network security protects real applications</p>
-        </div>
-      </div>
-
-      <p>
-        I selected <strong>Secure Software Developer</strong> because it builds directly on what I already enjoy—creating
-        practical software—while adding the security mindset needed so apps do not leak data or break under misuse.
-        As a 3rd-year Computer Science student focusing on software development, I have worked on login flows, database
-        records, mobile screens, and server monitoring, which makes secure software engineering a natural step forward.
-      </p>
-
-      <div class="grid-2">
-        <div class="info-box">
-          <h3>Why This Fits My Interests &amp; Studies</h3>
-          <ul>
-            <li><strong>Matches My Interests:</strong> I like seeing features work end-to-end, and securing code protects the real users and data behind those screens.</li>
-            <li><strong>Connects to Academic Work:</strong> Coursework in software development, databases, testing, and cloud/VM monitoring helps me see both code-level and infrastructure-level risks.</li>
-            <li><strong>Practical Impact:</strong> Fixing an authentication check or input validation bug early is much easier than cleaning up exposed data later.</li>
-          </ul>
-        </div>
-        <div class="info-box">
-          <h3>How Network Security Connects to the Role</h3>
-          <ul>
-            <li><strong>Secure Communication &amp; APIs:</strong> Modern apps talk over networks via HTTPS/TLS and APIs; weak transport or unauthenticated endpoints expose traffic to interception or abuse.</li>
-            <li><strong>Authentication &amp; Session Safety:</strong> Login forms, tokens, and user sessions cross network boundaries and need strong verification and access checks.</li>
-            <li><strong>Data &amp; Endpoint Protection:</strong> Even well-designed apps rely on protected databases, internal/external ports, and monitored hosts so sensitive records stay safe.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="evidence-strip">
-        <div class="evidence-strip-title">Evidence Attached for Section (c)</div>
-        <div class="evidence-grid">
-          <div class="ev-card">
-            <img src="assets/unifind-login.jpg" alt="UniFind login screen with email, password, and registration flow" onclick="openLightbox(this.src, this.alt)" />
-            <div class="ev-body">
-              <span class="badge b-emerald">Auth &amp; Input Flow</span>
-              <div class="ev-title">UniFind Login &amp; Registration UI</div>
-              <div class="ev-desc">Shows user credential entry and account registration—key spots for validation and auth security.</div>
-            </div>
-          </div>
-          <div class="ev-card">
-            <img src="assets/unifind-feed.jpg" alt="UniFind mobile app displaying campus lost and found item reports" onclick="openLightbox(this.src, this.alt)" />
-            <div class="ev-body">
-              <span class="badge b-emerald">Application Data</span>
-              <div class="ev-title">UniFind Lost &amp; Found Feed</div>
-              <div class="ev-desc">Shows user-submitted item reports and status tracking where access control and data integrity matter.</div>
-            </div>
-          </div>
-          <div class="ev-card">
-            <img src="assets/prometheus-targets.jpg" alt="Prometheus targets page showing production and staging nodes on port 9100" onclick="openLightbox(this.src, this.alt)" />
-            <div class="ev-body">
-              <span class="badge b-cyan">Network &amp; Endpoint</span>
-              <div class="ev-title">Prometheus Targets &amp; Metrics Ports</div>
-              <div class="ev-desc">Shows monitored production and staging nodes (10.0.2.x:9100/metrics)—illustrating network reachability and exposure.</div>
-            </div>
-          </div>
-          <div class="ev-card">
-            <img src="assets/grafana-dashboard.jpg" alt="Grafana dashboard monitoring CPU, memory, and disk across VMs" onclick="openLightbox(this.src, this.alt)" />
-            <div class="ev-body">
-              <span class="badge b-indigo">Runtime Monitoring</span>
-              <div class="ev-title">Grafana Multi-VM Monitoring</div>
-              <div class="ev-desc">Shows CPU, memory, and disk trends across VMs—useful for spotting abnormal spikes or resource strain.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION D -->
-    <section class="section-card" id="sec-d">
-      <div class="section-header">
-        <div class="sec-tag tag-d">d</div>
-        <div>
-          <h2>Future Prospects and Emerging Developments</h2>
-          <p>Two key trends shaping software and network security, and the skills needed ahead</p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="info-box">
-          <h3>1. AI-Assisted Coding &amp; Automated Threats</h3>
-          <p style="font-size:0.9rem; margin-bottom:8px;">
-            <strong>How it changes the role:</strong> Developers can generate code faster with AI tools, while attackers
-            also use automation to scan endpoints, test weak auth flows, and probe APIs at scale. Writing code quickly
-            without reviewing security flaws can introduce subtle bugs into production.
-          </p>
-          <p style="font-size:0.9rem;">
-            <strong>Skills becoming important:</strong> Critical code review, spotting insecure defaults or injection/auth
-            flaws in AI-generated snippets, and writing clear validation and security tests.
-          </p>
-        </div>
-
-        <div class="info-box">
-          <h3>2. Cloud-Native Architectures &amp; Zero Trust / API Security</h3>
-          <p style="font-size:0.9rem; margin-bottom:8px;">
-            <strong>How it changes the role:</strong> Applications increasingly span mobile clients, cloud VMs, and APIs
-            rather than sitting on a single local server. Assuming everything inside a network is safe is no longer
-            enough—every request and service connection needs explicit verification.
-          </p>
-          <p style="font-size:0.9rem;">
-            <strong>Skills becoming important:</strong> API authentication and authorization, least-privilege access,
-            safe configuration management, and reading logs/metrics to detect unusual traffic.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION E -->
-    <section class="section-card" id="sec-e">
-      <div class="section-header">
-        <div class="sec-tag tag-e">e</div>
-        <div>
-          <h2>My Transferable Skills and Competency Gaps</h2>
-          <p>Honest comparison between what I can already do and what a Secure Software Developer needs</p>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Career Requirement</th>
-              <th>My Current Capability</th>
-              <th>Evidence Status</th>
-              <th>Gap</th>
-              <th>Improvement Needed</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>App &amp; Mobile Feature Development</strong></td>
-              <td>Intermediate — built mobile &amp; web apps with login and CRUD flows</td>
-              <td>Have evidence (UniFind screens &amp; LinkedIn profile)</td>
-              <td>Moderate</td>
-              <td>Add stricter input validation, rate/abuse awareness, and role checks</td>
-            </tr>
-            <tr>
-              <td><strong>Network &amp; Server Observability</strong></td>
-              <td>Basic to Intermediate — set up VM metrics targets and Grafana views</td>
-              <td>Have evidence (Prometheus &amp; Grafana screenshots)</td>
-              <td>Moderate</td>
-              <td>Connect metrics/logs with firewall rules, TLS, and security alerts</td>
-            </tr>
-            <tr>
-              <td><strong>Secure Coding &amp; OWASP Practices</strong></td>
-              <td>Basic — aware of general concepts from coursework</td>
-              <td>No screenshot evidence yet (study topic)</td>
-              <td>Significant</td>
-              <td>Practice fixing common web/API vulnerabilities hands-on</td>
-            </tr>
-            <tr>
-              <td><strong>Security Testing &amp; Threat Modeling</strong></td>
-              <td>Basic — familiar with general software testing mindset</td>
-              <td>No screenshot evidence yet (study topic)</td>
-              <td>Significant</td>
-              <td>Learn basic auth/API test cases and threat modeling before release</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION F -->
-    <section class="section-card" id="sec-f">
-      <div class="section-header">
-        <div class="sec-tag tag-f">f</div>
-        <div>
-          <h2>My Personal Career Development Plan</h2>
-          <p>Practical, realistic steps to close my security gaps as I move toward graduation and internship/entry roles</p>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Goal</th>
-              <th>Action</th>
-              <th>Expected Evidence</th>
-              <th>Timeline</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Build Secure Coding Foundations</strong></td>
-              <td>Study OWASP Top 10 &amp; secure authentication/API basics and apply them to a project</td>
-              <td>Updated GitHub commit/code notes showing security fixes</td>
-              <td>Next 1–2 months</td>
-            </tr>
-            <tr>
-              <td><strong>Strengthen Practical Security Testing</strong></td>
-              <td>Write test cases covering invalid inputs, unauthorized access, and error handling</td>
-              <td>Test checklist &amp; bug/fix log screenshot</td>
-              <td>Next 2–3 months</td>
-            </tr>
-            <tr>
-              <td><strong>Deepen Cloud &amp; Network Protection</strong></td>
-              <td>Practice Linux/VM port/firewall hardening alongside monitoring setups</td>
-              <td>Configuration &amp; dashboard screenshots</td>
-              <td>Next 3–4 months</td>
-            </tr>
-            <tr>
-              <td><strong>Prepare for Internship &amp; Career Entry</strong></td>
-              <td>Refine portfolio, resume, and GitHub showcase with clear security explanations</td>
-              <td>Polished portfolio, resume &amp; interview prep notes</td>
-              <td>Upcoming semester</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- SECTION G -->
-    <section class="section-card" id="sec-g">
-      <div class="section-header">
-        <div class="sec-tag tag-g">g</div>
-        <div>
-          <h2>Personal Reflection</h2>
-          <p>Honest takeaways on career fit, network security, strengths, gaps, and my first next step</p>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="info-box">
-          <h3>What I Learned &amp; How My View Changed</h3>
-          <p style="font-size:0.9rem;">
-            Exploring these roles helped me see that security is not just a separate department working in isolation—it
-            starts with how everyday software is coded, connected over a network, and monitored. Even a helpful campus
-            app or server dashboard has boundaries that need careful thought so data and services stay trustworthy.
-          </p>
-        </div>
-        <div class="info-box">
-          <h3>Strengths, Top Gap &amp; My First Action</h3>
-          <p style="font-size:0.9rem;">
-            My development experience and willingness to debug and learn new tools give me a solid starting point, while
-            <strong>hands-on secure coding and security testing</strong> is my biggest gap to close. My first action is
-            to pick one authentication/API flow in a project, review its edge cases and input checks, and document what I
-            improve.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SECTION H -->
-    <section class="section-card" id="sec-h">
-      <div class="section-header">
-        <div class="sec-tag tag-h">h</div>
-        <div>
-          <h2>Supporting Evidence</h2>
-          <p>Real screenshots from my profile, job exploration, mobile app work, and VM monitoring setup</p>
-        </div>
-      </div>
-
-      <div class="note-banner">
-        <strong>Honest Evidence Note:</strong> I only included screenshots I actually have for parts where evidence applies.
-        Future goals and conceptual items are left without made-up images so the portfolio stays accurate.
-      </div>
-
-      <div class="evidence-grid" style="margin-top:16px;">
-        <div class="ev-card">
-          <img src="assets/profile.jpg" alt="Nabil Hifzhan formal portrait" onclick="openLightbox(this.src, this.alt)" />
-          <div class="ev-body">
-            <span class="badge b-indigo">Section (a)</span>
-            <div class="ev-title">Student Portrait</div>
-            <div class="ev-desc">Formal photo of Nabil Hifzhan.</div>
-          </div>
-        </div>
-
-        <div class="ev-card">
-          <img src="assets/linkedin-profile.png" alt="LinkedIn profile header for Nabil Hifzhan at UniSZA" onclick="openLightbox(this.src, this.alt)" />
-          <div class="ev-body">
-            <span class="badge b-cyan">Section (a), (e)</span>
-            <div class="ev-title">LinkedIn Profile Header</div>
-            <div class="ev-desc">Shows UniSZA Computer Science background and core stack.</div>
-          </div>
-        </div>
-
-        <div class="ev-card">
-          <img src="assets/linkedin-jobs.png" alt="LinkedIn software development and software quality job search results" onclick="openLightbox(this.src, this.alt)" />
-          <div class="ev-body">
-            <span class="badge b-violet">Section (b)</span>
-            <div class="ev-title">LinkedIn Job Listings</div>
-            <div class="ev-desc">Shows real developer and software quality roles in Malaysia.</div>
-          </div>
-        </div>
-
-        <div class="ev-card">
-          <img src="assets/unifind-login.jpg" alt="UniFind login and register screen" onclick="openLightbox(this.src, this.alt)" />
-          <div class="ev-body">
-            <span class="badge b-emerald">Section (c), (e)</span>
-            <div class="ev-title">UniFind Login Screen</div>
-            <div class="ev-desc">Email/password sign-in and registration interface.</div>
-          </div>
-        </div>
-
-        <div class="ev-card">
-          <img src="assets/unifind-feed.jpg" alt="UniFind latest reports screen" onclick="openLightbox(this.src, this.alt)" />
-          <div class="ev-body">
-            <span class="badge b-emerald">Section (c), (e)</span>
-            <div class="ev-title">UniFind Latest Reports</div>
-            <div class="ev-desc">Campus lost-and-found report list and item statuses.</div>
-          </div>
-        </div>
-
-        <div class="ev-card">
-          <img src="assets/prometheus-targets.jpg" alt="Prometheus targets showing node exporters on port 9100" onclick="openLightbox(this.src, this.alt)" />
-          <div class="ev-body">
-            <span class="badge b-amber">Section (c), (e)</span>
-            <div class="ev-title">Prometheus Targets</div>
-            <div class="ev-desc">Production and staging VM metric targets (10.0.2.x:9100).</div>
-          </div>
-        </div>
-
-        <div class="ev-card">
-          <img src="assets/grafana-dashboard.jpg" alt="Grafana unified multi-VM monitoring dashboard" onclick="openLightbox(this.src, this.alt)" />
-          <div class="ev-body">
-            <span class="badge b-rose">Section (c), (e)</span>
-            <div class="ev-title">Grafana Multi-VM Dashboard</div>
-            <div class="ev-desc">Unified CPU, memory, and disk monitoring across VMs.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <dialog id="lightbox">
-    <img id="lightbox-img" src="" alt="" />
-    <div class="dialog-bar">
-      <span id="lightbox-cap" style="font-size:0.88rem; color:#e2e8f0;"></span>
-      <button class="dialog-close" type="button" onclick="document.getElementById('lightbox').close()">Close</button>
+  <!-- LinkedIn URL Modal -->
+  <dialog id="linkedin-modal">
+    <div class="modal-title">Set Your LinkedIn Profile Link</div>
+    <p style="font-size:0.85rem; color:#cbd5e1;">
+      Paste your full LinkedIn URL (for example, <code>https://www.linkedin.com/in/your-handle/</code>). It will be saved in your browser.
+    </p>
+    <input id="linkedin-url-input" class="modal-input" type="url" placeholder="https://www.linkedin.com/in/..." />
+    <div class="modal-row">
+      <button class="btn-ghost" type="button" onclick="document.getElementById('linkedin-modal').close()">Cancel</button>
+      <button class="btn-linkedin" type="button" onclick="saveLinkedInUrl()">Save Link</button>
     </div>
   </dialog>
 
   <script>
+    const panels = Array.from(document.querySelectorAll(".slide-panel"));
+    const tabs = Array.from(document.querySelectorAll(".deck-tab"));
+    const dotsContainer = document.getElementById("slide-dots");
+    let currentIndex = 0;
+
+    panels.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dot-btn" + (idx === 0 ? " active" : "");
+      dot.setAttribute("aria-label", "Go to slide " + (idx + 1));
+      dot.onclick = () => goToSlide(idx);
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(document.querySelectorAll(".dot-btn"));
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= panels.length) return;
+      currentIndex = idx;
+
+      panels.forEach((p, i) => p.classList.toggle("active", i === currentIndex));
+      tabs.forEach((t, i) => t.classList.toggle("active", i === currentIndex));
+      dots.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
+
+      const activePanel = panels[currentIndex];
+      document.getElementById("slide-letter").textContent = activePanel.dataset.letter;
+      document.getElementById("slide-heading").textContent = activePanel.dataset.title;
+      document.getElementById("slide-subtitle").textContent = activePanel.dataset.sub;
+      document.getElementById("slide-count").textContent = (currentIndex + 1) + " / " + panels.length;
+
+      const atStart = currentIndex === 0;
+      const atEnd = currentIndex === panels.length - 1;
+      document.getElementById("btn-prev").disabled = atStart;
+      document.getElementById("btn-prev-bottom").disabled = atStart;
+      document.getElementById("btn-next").disabled = atEnd;
+      document.getElementById("btn-next-bottom").disabled = atEnd;
+    }
+
+    function prevSlide() {
+      goToSlide(currentIndex - 1);
+    }
+
+    function nextSlide() {
+      goToSlide(currentIndex + 1);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (document.querySelector("dialog[open]")) return;
+      if (e.key === "ArrowLeft") prevSlide();
+      if (e.key === "ArrowRight") nextSlide();
+    });
+
     function openLightbox(src, alt) {
-      const dlg = document.getElementById("lightbox");
+      const dlg = document.getElementById("lightbox-modal");
       document.getElementById("lightbox-img").src = src;
       document.getElementById("lightbox-img").alt = alt;
-      document.getElementById("lightbox-cap").textContent = alt;
+      document.getElementById("lightbox-caption").textContent = alt;
       dlg.showModal();
     }
+
+    const STORAGE_KEY = "nabil_csa30203_linkedin_url";
+
+    function applyLinkedInUrl(url) {
+      const clean = (url && url.trim()) ? url.trim() : "https://www.linkedin.com";
+      ["nav-linkedin-link", "card-linkedin-link", "slide-a-linkedin"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = clean;
+      });
+      const statusText = document.getElementById("linkedin-status-text");
+      if (statusText) {
+        statusText.textContent = clean === "https://www.linkedin.com"
+          ? "Click Set LinkedIn URL to paste your exact LinkedIn profile URL."
+          : "Connected: " + clean;
+      }
+    }
+
+    function openLinkedInModal() {
+      const saved = localStorage.getItem(STORAGE_KEY) || "";
+      document.getElementById("linkedin-url-input").value = saved;
+      document.getElementById("linkedin-modal").showModal();
+    }
+
+    function saveLinkedInUrl() {
+      const val = document.getElementById("linkedin-url-input").value.trim();
+      if (val) {
+        localStorage.setItem(STORAGE_KEY, val);
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+      applyLinkedInUrl(val);
+      document.getElementById("linkedin-modal").close();
+    }
+
+    applyLinkedInUrl(localStorage.getItem(STORAGE_KEY));
   </script>
 </body>
 </html>
