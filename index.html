@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CSA30203 E-Portfolio | Nabil Hifzhan (082596)</title>
+  <title>CSA30203 E-Portfolio | Nabil Hifzhan</title>
   <style>
     :root {
       --bg-canvas: #f4f8fb;
@@ -756,10 +756,10 @@
     <div class="top-bar-inner">
       <div class="brand-mark">
         <span class="brand-dot"></span>
-        <span>CSA30203 // NABIL HIFZHAN 082596</span>
+        <span>CSA30203 // NABIL HIFZHAN</span>
       </div>
       <div class="top-actions">
-        <a id="nav-linkedin-link" class="btn-primary-soft" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+        <a id="nav-linkedin-link" class="btn-primary-soft" href="https://www.linkedin.com/in/nabil-hifzhan12?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer">
           <span>LinkedIn Profile</span>
           <span>&#8599;</span>
         </a>
@@ -776,21 +776,22 @@
       </div>
 
       <div>
-        <div class="hero-name">Nabil Hifzhan —  E-Portfolio</div>
+        <div class="hero-name">Nabil Hifzhan — Secure Software &amp; Network Security E-Portfolio</div>
         <div class="hero-role">
           3rd-Year Bachelor of Computer Science (Software Development) Student • Universiti Sultan Zainal Abidin (UniSZA)
         </div>
         <div class="tag-row">
           <span class="soft-tag">Focus: Secure Software Developer</span>
+          <span class="soft-tag">Bright Calm Palette</span>
           <span class="soft-tag">12 Real Evidence Items (8 Shots + 4 Certs)</span>
         </div>
       </div>
 
       <div class="connect-panel">
         <div class="connect-label">LinkedIn Connect</div>
-        <p id="linkedin-status-text">Direct link to LinkedIn profile, headline &amp; background.</p>
+        <p id="linkedin-status-text">Connected: linkedin.com/in/nabil-hifzhan12</p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <a id="card-linkedin-link" class="btn-primary-soft" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">
+          <a id="card-linkedin-link" class="btn-primary-soft" href="https://www.linkedin.com/in/nabil-hifzhan12?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer">
             Open LinkedIn &#8599;
           </a>
           <button class="btn-soft" type="button" onclick="goToSlide(0)">Profile Slide</button>
@@ -860,7 +861,7 @@
         <div class="evidence-section">
           <div class="evidence-header">
             <span class="evidence-title">Evidence Attached for Section (a)</span>
-            <a id="slide-a-linkedin" class="btn-primary-soft" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">View LinkedIn Profile &#8599;</a>
+            <a id="slide-a-linkedin" class="btn-primary-soft" href="https://www.linkedin.com/in/nabil-hifzhan12?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer">View LinkedIn Profile &#8599;</a>
           </div>
           <div class="cards-grid">
             <div class="media-card">
@@ -874,7 +875,7 @@
               <img src="./linkedin-profile.png" alt="LinkedIn profile header showing UniSZA Computer Science student and stack" onclick="openLightbox(this.src, this.alt)" />
               <div class="media-card-body">
                 <div class="media-card-title">LinkedIn Profile &amp; Headline</div>
-                <div class="media-card-desc">Shows UniSZA CS background and Flutter, Firebase, PHP &amp; MySQL focus on LinkedIn.</div>
+                <div class="media-card-desc">Shows UniSZA CS background and Flutter, Firebase, PHP &amp; MySQL focus.</div>
               </div>
             </div>
           </div>
@@ -1203,6 +1204,31 @@
           </div>
         </div>
 
+        <div class="cards-grid" style="margin-top:16px;">
+          <div class="media-card">
+            <img src="./profile.jpg" alt="Nabil Hifzhan portrait" onclick="openLightbox(this.src, this.alt)" />
+            <div class="media-card-body">
+              <div class="media-card-title">Student Portrait</div>
+              <div class="media-card-desc">Section (a) • Formal portrait</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <img src="./linkedin-profile.png" alt="LinkedIn profile header for Nabil Hifzhan" onclick="openLightbox(this.src, this.alt)" />
+            <div class="media-card-body">
+              <div class="media-card-title">LinkedIn Profile</div>
+              <div class="media-card-desc">Section (a), (e) • UniSZA &amp; tech stack</div>
+            </div>
+          </div>
+
+          <div class="media-card">
+            <img src="./linkedin-jobs.png" alt="LinkedIn job search listings in Malaysia" onclick="openLightbox(this.src, this.alt)" />
+            <div class="media-card-body">
+              <div class="media-card-title">LinkedIn Job Search</div>
+              <div class="media-card-desc">Section (b) • Role &amp; market exploration</div>
+            </div>
+          </div>
+
           <div class="media-card">
             <img src="./unifind-login.jpg" alt="UniFind login and register screen" onclick="openLightbox(this.src, this.alt)" />
             <div class="media-card-body">
@@ -1337,15 +1363,16 @@
     const STORAGE_KEY = "nabil_csa30203_linkedin_url";
 
     function applyLinkedInUrl(url) {
-      const clean = (url && url.trim()) ? url.trim() : "https://www.linkedin.com";
+      const DEFAULT_LINKEDIN_URL = "https://www.linkedin.com/in/nabil-hifzhan12?utm_source=share_via&utm_content=profile&utm_medium=member_ios";
+      const clean = (url && url.trim()) ? url.trim() : DEFAULT_LINKEDIN_URL;
       ["nav-linkedin-link", "card-linkedin-link", "slide-a-linkedin"].forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.href = clean;
       });
       const statusText = document.getElementById("linkedin-status-text");
       if (statusText) {
-        statusText.textContent = clean === "https://www.linkedin.com"
-          ? "Click Set LinkedIn URL to paste your exact LinkedIn profile URL."
+        statusText.textContent = clean === DEFAULT_LINKEDIN_URL
+          ? "Connected: linkedin.com/in/nabil-hifzhan12"
           : "Connected: " + clean;
       }
     }
